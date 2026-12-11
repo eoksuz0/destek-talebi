@@ -1,6 +1,7 @@
 import { useState } from "react";
 import SummaryCards from "./components/SummaryCards";
 import TicketForm from "./components/TicketForm";
+import TicketList from "./components/TicketList";
 
 function App() {
   const [tickets, setTickets] = useState([]);
@@ -36,7 +37,9 @@ function App() {
         <section className="panel">
           <TicketForm onAdd={addTicket} />
         </section>
-        <section className="panel">Talep listesi buraya gelecek</section>
+        <section className="panel">
+          <TicketList tickets={tickets} />
+        </section>
       </div>
     </main>
   );

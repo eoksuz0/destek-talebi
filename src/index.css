@@ -125,6 +125,42 @@ body {
   background-color: #374151;
 }
 
+.ticket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ticket {
+  padding: 20px;
+  border: 1px solid #d9dde3;
+  border-radius: 10px;
+}
+
+.ticket__title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.ticket__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.tag {
+  padding: 3px 10px;
+  font-size: 13px;
+  border: 1px solid #1c2430;
+  border-radius: 999px;
+}
+
+.ticket__meta {
+  font-size: 14px;
+  color: #5b6573;
+}
+
 @media (max-width: 900px) {
   .page {
     padding: 24px 16px;
