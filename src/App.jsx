@@ -57,7 +57,13 @@ function App() {
           <TicketForm onAdd={addTicket} />
         </section>
         <section className="panel">
-          <TicketFilters search={search} onSearchChange={setSearch} />
+          <TicketFilters
+            tickets={tickets}
+            search={search}
+            onSearchChange={setSearch}
+            statusFilter={statusFilter}
+            onStatusFilterChange={setStatusFilter}
+          />
           <TicketList tickets={visibleTickets} onStatusChange={updateStatus} onDelete={deleteTicket} />
         </section>
       </div>

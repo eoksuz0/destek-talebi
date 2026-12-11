@@ -138,6 +138,39 @@ body {
   border-radius: 8px;
 }
 
+.filters__tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 12px;
+  padding: 4px;
+  background-color: #eef0f3;
+  border: 1px solid #d9dde3;
+  border-radius: 10px;
+}
+
+.filters__tab {
+  padding: 8px;
+  font: inherit;
+  font-size: 14px;
+  color: #5b6573;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.filters__tab:hover {
+  color: #1c2430;
+}
+
+.filters__tab--active {
+  color: #1c2430;
+  font-weight: 600;
+  background-color: #ffffff;
+  border-color: #1c2430;
+}
+
 .ticket-list {
   display: flex;
   flex-direction: column;
