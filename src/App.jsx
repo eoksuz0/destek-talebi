@@ -94,7 +94,12 @@ function App() {
             statusFilter={statusFilter}
             onStatusFilterChange={setStatusFilter}
           />
-          {tickets.length === 0 ? (
+          {isLoading ? (
+            <div className="loading">
+              <span className="loading__spinner"></span>
+              <p>Talepler yükleniyor...</p>
+            </div>
+          ) : tickets.length === 0 ? (
             <EmptyState
               title="Henüz destek talebi yok"
               text="Soldaki formdan ilk talebi oluşturabilirsiniz."
