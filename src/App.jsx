@@ -21,6 +21,15 @@ function App() {
 
     setTickets([newTicket, ...tickets]);
   }
+
+  function updateStatus(id, newStatus) {
+    setTickets(
+      tickets.map((ticket) =>
+        ticket.id === id ? { ...ticket, status: newStatus } : ticket
+      )
+    );
+  }
+
   const totalCount = tickets.length;
   const openCount = tickets.filter((ticket) => ticket.status === "Açık").length;
   const urgentCount = tickets.filter((ticket) => ticket.priority === "Acil").length;
@@ -38,7 +47,7 @@ function App() {
           <TicketForm onAdd={addTicket} />
         </section>
         <section className="panel">
-          <TicketList tickets={tickets} />
+          <TicketList tickets={tickets} onStatusChange={updateStatus} />
         </section>
       </div>
     </main>

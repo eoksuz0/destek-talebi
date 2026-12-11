@@ -137,6 +137,23 @@ body {
   border-radius: 10px;
 }
 
+.ticket__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ticket__status {
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 14px;
+  border: 1px solid #1c2430;
+  border-radius: 8px;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
 .ticket__title {
   font-size: 17px;
   font-weight: 600;
