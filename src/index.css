@@ -66,6 +66,65 @@ body {
   align-items: start;
 }
 
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form__title {
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.form__label {
+  margin: 16px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form__input {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  border: 1px solid #c5cbd3;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.form__input--error {
+  border-color: #c0392b;
+}
+
+.form__error {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #c0392b;
+}
+
+.form__conditional {
+  margin-top: 16px;
+  padding: 0 12px 12px;
+  border: 1px dashed #c5cbd3;
+  border-radius: 8px;
+}
+
+.form__button {
+  margin-top: 24px;
+  padding: 12px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #1f2937;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.form__button:hover {
+  background-color: #374151;
+}
+
 @media (max-width: 900px) {
   .page {
     padding: 24px 16px;

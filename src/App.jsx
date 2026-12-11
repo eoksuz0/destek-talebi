@@ -1,6 +1,10 @@
 import SummaryCards from "./components/SummaryCards";
+import TicketForm from "./components/TicketForm";
 
 function App() {
+    function addTicket(data) {
+    console.log(data);
+  }
   return (
     <main className="page">
       <header className="header">
@@ -11,7 +15,9 @@ function App() {
       <SummaryCards total={12} open={5} urgent={3} />
 
       <div className="layout">
-        <section className="panel">Form buraya gelecek</section>
+        <section className="panel">
+          <TicketForm onAdd={addTicket} />
+        </section>
         <section className="panel">Talep listesi buraya gelecek</section>
       </div>
     </main>
