@@ -156,6 +156,24 @@ body {
   border-radius: 999px;
 }
 
+.tag--low {
+  color: #1e7a46;
+  background-color: #e6f4ec;
+  border-color: #1e7a46;
+}
+
+.tag--medium {
+  color: #a35a00;
+  background-color: #fff3e0;
+  border-color: #a35a00;
+}
+
+.tag--high {
+  color: #b42318;
+  background-color: #fdecea;
+  border-color: #b42318;
+}
+
 .ticket__meta {
   font-size: 14px;
   color: #5b6573;

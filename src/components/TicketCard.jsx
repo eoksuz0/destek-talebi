@@ -1,4 +1,9 @@
 function TicketCard({ ticket }) {
+  const priorityClass = {
+    Düşük: "tag--low",
+    Orta: "tag--medium",
+    Acil: "tag--high",
+  };
   return (
     <article className="ticket">
       <h3 className="ticket__title">{ticket.title}</h3>
@@ -6,7 +11,7 @@ function TicketCard({ ticket }) {
       <div className="ticket__tags">
         <span className="tag">{ticket.category}</span>
         {ticket.orderNumber && <span className="tag">{ticket.orderNumber}</span>}
-        <span className="tag">{ticket.priority}</span>
+        <span className={`tag ${priorityClass[ticket.priority]}`}>{ticket.priority}</span>
       </div>
 
       <p className="ticket__meta">
