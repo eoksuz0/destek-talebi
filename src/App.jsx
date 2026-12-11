@@ -30,6 +30,10 @@ function App() {
     );
   }
 
+  function deleteTicket(id) {
+    setTickets(tickets.filter((ticket) => ticket.id !== id));
+  }
+
   const totalCount = tickets.length;
   const openCount = tickets.filter((ticket) => ticket.status === "Açık").length;
   const urgentCount = tickets.filter((ticket) => ticket.priority === "Acil").length;
@@ -47,7 +51,7 @@ function App() {
           <TicketForm onAdd={addTicket} />
         </section>
         <section className="panel">
-          <TicketList tickets={tickets} onStatusChange={updateStatus} />
+          <TicketList tickets={tickets} onStatusChange={updateStatus} onDelete={deleteTicket} />
         </section>
       </div>
     </main>

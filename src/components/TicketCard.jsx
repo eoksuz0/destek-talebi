@@ -1,4 +1,4 @@
-function TicketCard({ ticket, onStatusChange }) {
+function TicketCard({ ticket, onStatusChange, onDelete }) {
   const priorityClass = {
     Düşük: "tag--low",
     Orta: "tag--medium",
@@ -9,15 +9,26 @@ function TicketCard({ ticket, onStatusChange }) {
       <div className="ticket__header">
         <h3 className="ticket__title">{ticket.title}</h3>
 
-        <select
-          className="ticket__status"
-          value={ticket.status}
-          onChange={(event) => onStatusChange(ticket.id, event.target.value)}
-        >
-          <option value="Açık">Durum: Açık</option>
-          <option value="İnceleniyor">Durum: İnceleniyor</option>
-          <option value="Çözüldü">Durum: Çözüldü</option>
-        </select>
+        <div className="ticket__actions">
+          <select
+            className="ticket__status"
+            value={ticket.status}
+            onChange={(event) => onStatusChange(ticket.id, event.target.value)}
+          >
+            <option value="Açık">Durum: Açık</option>
+            <option value="İnceleniyor">Durum: İnceleniyor</option>
+            <option value="Çözüldü">Durum: Çözüldü</option>
+          </select>
+
+          <button
+            className="ticket__delete"
+            type="button"
+            aria-label="Talebi sil"
+            onClick={() => onDelete(ticket.id)}
+          >
+            🗑
+          </button>
+        </div>
       </div>
 
       <div className="ticket__tags">

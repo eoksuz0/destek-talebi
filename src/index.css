@@ -154,6 +154,27 @@ body {
   cursor: pointer;
 }
 
+.ticket__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ticket__delete {
+  padding: 6px 8px;
+  font-size: 16px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.ticket__delete:hover {
+  border-color: #b42318;
+  background-color: #fdecea;
+}
+
 .ticket__title {
   font-size: 17px;
   font-weight: 600;
