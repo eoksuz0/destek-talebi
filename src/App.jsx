@@ -1,10 +1,28 @@
+import { useState } from "react";
 import SummaryCards from "./components/SummaryCards";
 import TicketForm from "./components/TicketForm";
 
 function App() {
+  const [tickets, setTickets] = useState([]);
     function addTicket(data) {
-    console.log(data);
+    const newTicket = {
+      ...data,
+      id: Date.now().toString(),
+      status: "Açık",
+      createdAt: new Date().toLocaleString("tr-TR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+    };
+
+    setTickets([newTicket, ...tickets]);
   }
+  const totalCount = tickets.length;
+  const openCount = tickets.filter((ticket) => ticket.status === "Açık").length;
+  const urgentCount = tickets.filter((ticket) => ticket.priority === "Acil").length;
   return (
     <main className="page">
       <header className="header">
@@ -12,7 +30,7 @@ function App() {
         <p className="header__subtitle">Müşteri Destek Yönetimi</p>
       </header>
 
-      <SummaryCards total={12} open={5} urgent={3} />
+      <SummaryCards total={totalCount} open={openCount} urgent={urgentCount} />
 
       <div className="layout">
         <section className="panel">
