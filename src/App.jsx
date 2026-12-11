@@ -1,3 +1,4 @@
+import EmptyState from "./components/EmptyState";
 import TicketFilters from "./components/TicketFilters";
 import { useState } from "react";
 import SummaryCards from "./components/SummaryCards";
@@ -37,6 +38,11 @@ function App() {
     setTickets(tickets.filter((ticket) => ticket.id !== id));
   }
 
+  function clearFilters() {
+    setSearch("");
+    setStatusFilter("Tümü");
+  }
+
   const totalCount = tickets.length;
   const openCount = tickets.filter((ticket) => ticket.status === "Açık").length;
   const urgentCount = tickets.filter((ticket) => ticket.priority === "Acil").length;
@@ -64,7 +70,21 @@ function App() {
             statusFilter={statusFilter}
             onStatusFilterChange={setStatusFilter}
           />
-          <TicketList tickets={visibleTickets} onStatusChange={updateStatus} onDelete={deleteTicket} />
+          {tickets.length === 0 ? (
+            <EmptyState
+              title="Henüz destek talebi yok"
+              text="Soldaki formdan ilk talebi oluşturabilirsiniz."
+            />
+          ) : visibleTickets.length === 0 ? (
+            <EmptyState
+              title="Arama kriterlerinize uygun destek talebi bulunamadı"
+              text="Farklı bir anahtar kelime deneyin veya filtreleri sıfırlayın."
+              buttonText="Filtreleri Temizle"
+              onButtonClick={clearFilters}
+            />
+          ) : (
+            <TicketList tickets={visibleTickets} onStatusChange={updateStatus} onDelete={deleteTicket} />
+          )}
         </section>
       </div>
     </main>
