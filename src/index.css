@@ -125,6 +125,19 @@ body {
   background-color: #374151;
 }
 
+.filters {
+  margin-bottom: 16px;
+}
+
+.filters__search {
+  width: 100%;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 14px;
+  border: 1px solid #1c2430;
+  border-radius: 8px;
+}
+
 .ticket-list {
   display: flex;
   flex-direction: column;

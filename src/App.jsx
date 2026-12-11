@@ -1,3 +1,4 @@
+import TicketFilters from "./components/TicketFilters";
 import { useState } from "react";
 import SummaryCards from "./components/SummaryCards";
 import TicketForm from "./components/TicketForm";
@@ -5,6 +6,8 @@ import TicketList from "./components/TicketList";
 
 function App() {
   const [tickets, setTickets] = useState([]);
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("Tümü");
     function addTicket(data) {
     const newTicket = {
       ...data,
@@ -37,6 +40,9 @@ function App() {
   const totalCount = tickets.length;
   const openCount = tickets.filter((ticket) => ticket.status === "Açık").length;
   const urgentCount = tickets.filter((ticket) => ticket.priority === "Acil").length;
+  const visibleTickets = tickets
+    .filter((ticket) => statusFilter === "Tümü" || ticket.status === statusFilter)
+    .filter((ticket) => ticket.title.toLowerCase().includes(search.toLowerCase()));
   return (
     <main className="page">
       <header className="header">
@@ -51,7 +57,8 @@ function App() {
           <TicketForm onAdd={addTicket} />
         </section>
         <section className="panel">
-          <TicketList tickets={tickets} onStatusChange={updateStatus} onDelete={deleteTicket} />
+          <TicketFilters search={search} onSearchChange={setSearch} />
+          <TicketList tickets={visibleTickets} onStatusChange={updateStatus} onDelete={deleteTicket} />
         </section>
       </div>
     </main>
