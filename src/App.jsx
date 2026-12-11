@@ -1,6 +1,6 @@
+import { useState, useEffect } from "react";
 import EmptyState from "./components/EmptyState";
 import TicketFilters from "./components/TicketFilters";
-import { useState } from "react";
 import SummaryCards from "./components/SummaryCards";
 import TicketForm from "./components/TicketForm";
 import TicketList from "./components/TicketList";
@@ -9,6 +9,30 @@ function App() {
   const [tickets, setTickets] = useState([]);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("Tümü");
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const savedTickets = localStorage.getItem("tickets");
+
+      if (savedTickets) {
+        setTickets(JSON.parse(savedTickets));
+      }
+
+      setIsLoading(false);
+    }, 800);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (isLoading) {
+      return;
+    }
+
+    localStorage.setItem("tickets", JSON.stringify(tickets));
+  }, [tickets, isLoading]);
+  
     function addTicket(data) {
     const newTicket = {
       ...data,
